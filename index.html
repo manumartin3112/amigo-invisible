@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo invisible 2026</title>
+<meta name="claude:search" content="Página personal del amigo invisible familiar: una etiqueta de regalo que, al tocarla, se abre y muestra el nombre de la persona a la que hay que hacer el regalo este año. Fondo rojo intenso con una etiqueta blanca colgada de un cordel dorado. También se conoce como sorteo de regalo secreto o Secret Santa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, familiar, un poco de emoción de sorteo
+   IDEA: una etiqueta de regalo colgada de un cordel, con solapa que se levanta
+   PICTURE: la etiqueta ocupa el centro; al tocarla la solapa se abre y aparece el nombre
+   COLOUR and TYPE: rojo profundo de papel de regalo, blanco, dorado de cordel; DM Serif Display + Nunito
+   LAYOUT: una sola pantalla centrada, saludo arriba, etiqueta, aviso abajo */
+:root{color-scheme:light dark;--bg:light-dark(#b01e2b,#3d0a10);--bg2:light-dark(#951522,#2c070b);--tag:light-dark(#ffffff,#f6eee6);--ink:light-dark(#2a0d10,#2a0d10);--on:#fff;--gold:#e8b33c;--mute:light-dark(#7a4a4f,#7a4a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg) 40%,var(--bg2));color:var(--on);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hi{text-align:center;max-width:30rem}
+.hi h1{font:400 clamp(32px,8vw,46px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.hi p{margin:0;opacity:.9}
+.demo{display:inline-block;margin-top:10px;font-size:13px;background:rgba(255,255,255,.16);padding:2px 10px;border-radius:99px}
+</style>
+<header class="hi">
+  <h1 id="saludo">Hola</h1>
+  <p>Este es tu amigo invisible de 2026. Nadie más tiene este enlace.</p>
+  <span class="demo" id="demo" hidden>Ejemplo de prueba</span>
+</header>
+
+<style>
+.hang{position:relative;margin:28px 0 8px;width:min(320px,86vw);display:flex;flex-direction:column;align-items:center}
+.cord{width:2px;height:56px;background:linear-gradient(var(--gold),#c48f1f)}
+.tag{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;background:var(--tag);color:var(--ink);border:0;padding:0;cursor:pointer;font:inherit;
+  clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);border-radius:0 0 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:block}
+.tag:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.hole{position:absolute;top:7%;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);z-index:3}
+.inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24% 18px 18px;text-align:center}
+.inside small{font-size:15px;color:var(--mute)}
+.name{font:400 clamp(44px,13vw,64px)/1.05 "DM Serif Display",Georgia,serif;margin:8px 0 6px;color:#b01e2b;overflow-wrap:anywhere}
+.flap{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(135deg,#c62a37 0 18px,#a81d29 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:20%;color:#fff;
+  transform-origin:50% 0;transition:transform .9s cubic-bezier(.6,-.2,.3,1.2),opacity .9s}
+.flap b{font:400 28px/1.1 "DM Serif Display",Georgia,serif}
+.flap span{font-size:15px;opacity:.9}
+.ribbon{position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:var(--gold);opacity:.85;z-index:-1}
+.open .flap{transform:perspective(900px) rotateX(-105deg);opacity:0;pointer-events:none}
+.sw{width:100%;animation:sw 3s ease-in-out infinite;transform-origin:50% 0}
+.tag{height:min(400px,56vh);aspect-ratio:auto}
+@keyframes sw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.open .sw{animation:none}
+</style>
+<div class="hang" id="hang">
+  <div class="cord"></div>
+  <div class="sw">
+    <button class="tag" id="tag" aria-label="Toca para descubrir a quién regalas">
+      <span class="hole"></span>
+      <span class="inside">
+        <small>Este año le haces el regalo a</small>
+        <span class="name" id="who"></span>
+        <small>Que no se entere 🤫</small>
+      </span>
+      <span class="flap"><span class="ribbon"></span><b>Toca para abrir</b><span>y descubre a quién regalas</span></span>
+    </button>
+  </div>
+</div>
+
+<style>
+.foot{max-width:30rem;text-align:center;font-size:14px;opacity:.88;margin-top:14px}
+.err{background:rgba(0,0,0,.25);padding:14px 18px;border-radius:12px;max-width:26rem;text-align:center}
+</style>
+<p class="foot" id="foot">No reenvíes este enlace ni lo enseñes: es solo para ti.</p>
+
+<script>
+{
+  const KEY='amigo-invisible-2026';
+  const DEMO={de:'Manu',a:'Sara'};
+  const dec=h=>{
+    if(!/^[0-9a-f]+$/i.test(h)||h.length%2)return null;
+    const b=new Uint8Array(h.length/2);
+    for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16)^KEY.charCodeAt(i%KEY.length);
+    try{const [de,a]=new TextDecoder('utf-8',{fatal:true}).decode(b).split('|');return de&&a?{de,a}:null}catch(e){return null}
+  };
+  const h=location.hash.slice(1);
+  let d=h?dec(h):null;
+  const demo=!h;
+  if(demo){d=DEMO;document.getElementById('demo').hidden=false}
+  if(!d){
+    document.getElementById('hang').outerHTML='<p class="err">Este enlace no está completo. Pídele a Manu que te lo vuelva a mandar.</p>';
+  }else{
+    document.getElementById('saludo').textContent='Hola, '+d.de;
+    document.getElementById('who').textContent=d.a;
+    const tag=document.getElementById('tag');
+    tag.addEventListener('click',()=>{document.getElementById('hang').classList.add('open');tag.setAttribute('aria-label','Regalas a '+d.a)},{once:true});
+  }
+}
+</script>
+</body>
+</html>
