@@ -46,7 +46,9 @@ body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg) 40%,var(--
 .inside small{font-size:15px;color:var(--mute)}
 .name{font:400 clamp(44px,13vw,64px)/1.05 "DM Serif Display",Georgia,serif;margin:8px 0 6px;color:#b01e2b;overflow-wrap:anywhere}
 .flap{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(135deg,#c62a37 0 18px,#a81d29 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:20%;color:#fff;
-  transform-origin:50% 0;transition:transform .9s cubic-bezier(.6,-.2,.3,1.2),opacity .9s}
+  transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.6,-.2,.3,1.2),opacity 1.4s}
+.shake .sw{animation:shk .18s ease-in-out infinite}
+@keyframes shk{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .flap b{font:400 28px/1.1 "DM Serif Display",Georgia,serif}
 .flap span{font-size:15px;opacity:.9}
 .ribbon{position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:var(--gold);opacity:.85;z-index:-1}
@@ -97,7 +99,7 @@ body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg) 40%,var(--
     document.getElementById('saludo').textContent='Hola, '+d.de;
     document.getElementById('who').textContent=d.a;
     const tag=document.getElementById('tag');
-    tag.addEventListener('click',()=>{document.getElementById('hang').classList.add('open');tag.setAttribute('aria-label','Regalas a '+d.a)},{once:true});
+    tag.addEventListener('click',()=>{const hg=document.getElementById('hang');const fb=tag.querySelector('.flap b'),fs=tag.querySelector('.flap span:last-child');fb.textContent='Abriendo…';fs.textContent='un segundito';hg.classList.add('shake');setTimeout(()=>{hg.classList.remove('shake');hg.classList.add('open');tag.setAttribute('aria-label','Regalas a '+d.a)},2000)},{once:true});
   }
 }
 </script>
